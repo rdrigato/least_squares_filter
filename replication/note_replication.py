@@ -177,7 +177,7 @@ def compute_stats(nsamples, sig=None, sig_meas=None, seed=None, df=None, het=Fal
 
         for s in shock_names:
             corr[s][i] = np.corrcoef(data[s], e[s])[0, 1]
-            rmse[s][i] = np.std(data[s] - e[s])
+            rmse[s][i] = np.sqrt(np.mean((data[s] - e[s]) ** 2))
     
     return corr, rmse
 
